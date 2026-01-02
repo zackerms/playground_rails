@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
-  before_action :set_product, only: [:show, :edit, :update, :destroy]
+  before_action :set_product, only: [ :show, :edit, :update, :destroy ]
   def index
-    @products = Product.all
+  @products = Product.all
   end
 
   def show
@@ -10,8 +10,8 @@ class ProductsController < ApplicationController
   def new
     @product = Product.new
   end
-  
-  def edit 
+
+  def edit
   end
 
   def create
@@ -22,8 +22,8 @@ class ProductsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-  
-  def update 
+
+  def update
     if @product.update(product_params)
       redirect_to @product
     else
@@ -38,7 +38,7 @@ class ProductsController < ApplicationController
 
   private
     def product_params
-      params.expect(product: [:name])
+      params.expect(product: [ :name ])
     end
 
     def set_product
